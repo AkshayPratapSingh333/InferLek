@@ -1,0 +1,295 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root,
+.golden-silver-dark {
+  color-scheme: dark;
+  --font-serif: Georgia, Cambria, "Times New Roman", serif;
+  --font-mono: "Cascadia Code", Consolas, ui-monospace, monospace;
+  --radius: 14px;
+  --background: #111416;
+  --foreground: #f0eee8;
+  --card: #191d1f;
+  --card-foreground: #eeece6;
+  --popover: #202426;
+  --popover-foreground: #f0eee8;
+  --primary: #d3b36e;
+  --primary-foreground: #211b0e;
+  --secondary: #252a2c;
+  --secondary-foreground: #d8d8d2;
+  --muted: #202426;
+  --muted-foreground: #a4aaa8;
+  --accent: #d3b36e;
+  --accent-foreground: #211b0e;
+  --border: rgba(165, 178, 204, 0.14);
+  --border-strong: rgba(165, 178, 204, 0.3);
+  --input: rgba(165, 178, 204, 0.18);
+  --ring: #d3b36e;
+  --highlight-wash: rgba(211, 179, 110, 0.12);
+  --rule-line: rgba(232, 232, 224, 0.07);
+  --success: #77c6a0;
+  --danger: #e6817e;
+  --shadow-card: 0 24px 70px rgba(0, 0, 0, 0.24);
+}
+
+.golden-silver-light {
+  color-scheme: light;
+  --radius: 14px;
+  --background: #f5f3ed;
+  --foreground: #292a27;
+  --card: #fffefa;
+  --card-foreground: #292a27;
+  --popover: #fffefa;
+  --popover-foreground: #292a27;
+  --primary: #a27b34;
+  --primary-foreground: #fffefa;
+  --secondary: #e9e9e3;
+  --secondary-foreground: #393b39;
+  --muted: #ecece6;
+  --muted-foreground: #6d716e;
+  --accent: #a27b34;
+  --accent-foreground: #fffefa;
+  --border: rgba(50, 54, 51, 0.13);
+  --border-strong: rgba(162, 123, 52, 0.38);
+  --input: rgba(50, 54, 51, 0.16);
+  --ring: #a27b34;
+  --highlight-wash: rgba(162, 123, 52, 0.09);
+  --rule-line: rgba(50, 54, 51, 0.07);
+  --success: #28775b;
+  --danger: #b94d48;
+  --shadow-card: 0 24px 70px rgba(45, 43, 35, 0.09);
+}
+
+html,
+body {
+  min-height: 100%;
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+* {
+  border-color: var(--border);
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button,
+a,
+input,
+select,
+textarea {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.marginal-hand {
+  font-family: var(--font-serif);
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+.typeset {
+  font-variant-numeric: oldstyle-nums;
+  font-feature-settings: "kern" 1, "liga" 1, "onum" 1;
+}
+
+.mono-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.small-caps {
+  font-variant-caps: small-caps;
+  letter-spacing: 0.04em;
+}
+
+.editorial-dropcap::first-letter {
+  float: left;
+  font-family: var(--font-serif);
+  font-size: 3.15rem;
+  line-height: 0.84;
+  padding-right: 0.55rem;
+  padding-top: 0.2rem;
+  font-weight: 500;
+  color: var(--accent);
+}
+
+.ruled-sheet {
+  background-color: var(--background);
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 31px,
+    var(--rule-line) 31px,
+    var(--rule-line) 32px
+  );
+}
+
+@keyframes pageTurnIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.page-turn-enter {
+  animation: pageTurnIn 220ms ease-out both;
+}
+
+.workspace-scroll {
+  scrollbar-color: var(--border-strong) transparent;
+  scrollbar-width: thin;
+}
+
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 999px;
+  background: var(--border-strong);
+  background-clip: padding-box;
+}
+
+@media (max-width: 1279px) {
+  .workspace-main-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas:
+      "chat"
+      "library"
+      "studio";
+    grid-template-rows: minmax(420px, 56vh) minmax(240px, 34vh) minmax(300px, 38vh);
+    overflow-y: auto;
+  }
+
+  .workspace-chat-panel {
+    grid-area: chat;
+    min-height: 420px;
+  }
+
+  .workspace-library-panel {
+    grid-area: library;
+    min-height: 240px;
+    max-height: 40vh;
+  }
+
+  .workspace-studio-panel {
+    grid-area: studio;
+    min-height: 300px;
+    max-height: 42vh;
+  }
+
+  .workspace-main-grid.workspace-without-library {
+    grid-template-areas:
+      "chat"
+      "studio";
+    grid-template-rows: minmax(420px, 56vh) minmax(300px, 38vh);
+  }
+
+  .workspace-main-grid.workspace-without-studio {
+    grid-template-areas:
+      "chat"
+      "library";
+    grid-template-rows: minmax(420px, 56vh) minmax(240px, 34vh);
+  }
+
+  .workspace-main-grid.workspace-chat-only {
+    grid-template-areas: "chat";
+    grid-template-rows: minmax(420px, 1fr);
+  }
+}
+
+@media (max-width: 639px) {
+  .workspace-main-grid {
+    grid-template-rows: minmax(400px, 54vh) minmax(240px, 36vh) minmax(300px, 40vh);
+  }
+
+  .research-lab > header {
+    min-height: 60px;
+    padding-left: 0.75rem;
+    padding-right: 0.75rem;
+  }
+
+  .workspace-main-grid.workspace-without-library {
+    grid-template-rows: minmax(400px, 54vh) minmax(300px, 40vh);
+  }
+
+  .workspace-main-grid.workspace-without-studio {
+    grid-template-rows: minmax(400px, 54vh) minmax(240px, 36vh);
+  }
+
+  .workspace-main-grid.workspace-chat-only {
+    grid-template-rows: minmax(400px, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.artifact-action {
+  display: inline-flex;
+  min-height: 2.5rem;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.75rem;
+  background: var(--card);
+  padding: 0.5rem 0.875rem;
+  color: var(--foreground);
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.artifact-action:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--secondary);
+}
+
+.artifact-action:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
